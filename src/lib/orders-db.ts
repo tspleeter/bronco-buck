@@ -182,3 +182,31 @@ export async function deleteOrder(orderId: string): Promise<void> {
     })
   );
 }
+
+/**
+ * Customer order lookup (Dec 2026): find the order whose id starts with the
+ * 8-char invoice prefix AND whose buyer email matches (case-insensitive).
+ * Scans with a begins_with filter (small table); paginates.
+ */
+export async function findOrderByInvoice(
+  idPrefix: string,
+  email: string
+): Promise<Order | undefined> {
+  const want = email.trim().toLowerCase();
+  let ExclusiveStartKey: Record<string, unknown> | undefined;
+  do {
+    const res = await docClient.send(
+      new ScanCommand({
+        TableName: TABLE_NAME,
+        FilterExpression: "begins_with(orderId, :p)",
+        ExpressionAttributeValues: { ":p": idPrefix },
+        ExclusiveStartKey,
+      })
+    );
+    for (const item of (res.Items ?? []) as Order[]) {
+      if (String(item.customer?.email ?? "").trim().toLowerCase() === want) return item;
+    }
+    ExclusiveStartKey = res.LastEvaluatedKey as Record<string, unknown> | undefined;
+  } while (ExclusiveStartKey);
+  return undefined;
+}

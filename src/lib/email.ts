@@ -188,6 +188,7 @@ export async function sendOrderConfirmationEmail(order: Order): Promise<void> {
         ${totalRow("Total paid", `$${p.total.toFixed(2)}`, { strong: true })}
       </table>
       <p style="color:#78716C;font-size:12px;margin:16px 0 0;">${p.total > 0 ? `Paid by card on ${issued}.` : `Covered by gift code on ${issued}. No card charged.`} Order ID ${order.orderId}</p>
+      <p style="color:#A8A29E;font-size:13px;margin:12px 0 0;">View or print this invoice anytime: <a href="https://www.buckthatduck.com/order-lookup?invoice=${inv}" style="color:#CA8A04;">buckthatduck.com/order-lookup</a> (use invoice ${inv} and this email address).</p>
     </div>
     <div style="${CARD}">
       <h3 style="color:#FAFAF9;font-size:16px;font-weight:700;margin:0 0 16px;">Shipping To</h3>
@@ -225,7 +226,7 @@ export async function sendOrderConfirmationEmail(order: Order): Promise<void> {
     text.push("", `GIFT ORDER: shipping to ${shipToName(order)}. No prices or receipt in the box.`);
     if (gift.message) text.push(`Your note (printed on a card in the box): ${gift.message}`);
   }
-  text.push("", `Order ID: ${order.orderId}`, "www.buckthatduck.com");
+  text.push("", `Order ID: ${order.orderId}`, `View or print this invoice anytime: https://www.buckthatduck.com/order-lookup?invoice=${inv}`, "www.buckthatduck.com");
 
   await ses.send(
     new SendEmailCommand({

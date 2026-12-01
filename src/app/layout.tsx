@@ -71,6 +71,9 @@ export default function RootLayout({
             <Link href="/gifts-for-bronco-owners" style={{ color: "var(--color-text-dim)", textDecoration: "none" }}>
               Gifts for Bronco Owners
             </Link>
+            <Link href="/order-lookup" style={{ color: "var(--color-text-dim)", textDecoration: "none" }}>
+              Find My Order
+            </Link>
             <Link href="/policies" style={{ color: "var(--color-text-dim)", textDecoration: "none" }}>
               Returns &amp; Shipping
             </Link>
