@@ -489,11 +489,18 @@ export default function OrderDetailPage() {
             </h1>
           </div>
 
-          <Link href="/orders">
-            <span style={{ display: "inline-block" }}>
-              <ActionButton variant="secondary">Back to Orders</ActionButton>
-            </span>
-          </Link>
+          <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+            <a href={`/orders/${order.orderId}/packing-slip?print=1`} target="_blank" rel="noopener">
+              <span style={{ display: "inline-block" }}>
+                <ActionButton variant="primary">{order.gift ? "🎁 Print gift packing slip" : "Print packing slip"}</ActionButton>
+              </span>
+            </a>
+            <Link href="/orders">
+              <span style={{ display: "inline-block" }}>
+                <ActionButton variant="secondary">Back to Orders</ActionButton>
+              </span>
+            </Link>
+          </div>
         </div>
 
         <section style={cardStyle(isMobile)}>

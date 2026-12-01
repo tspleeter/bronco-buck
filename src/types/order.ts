@@ -26,7 +26,8 @@ export interface OrderCustomer {
  * Gift orders (Oct 2026). The buyer stays in `customer` (name, email, phone —
  * they get the emailed invoice); `customer.address*` is the ship-to address,
  * and the box is addressed to the recipient below. Nothing with prices ever
- * goes in the box: no packing slip, the gift message is the only paper.
+ * goes in the box: the gift packing slip (/orders/[id]/packing-slip, Dec 2026)
+ * carries the recipient, buyer name, message and items, never prices.
  */
 export interface OrderGift {
   recipientFirstName: string;

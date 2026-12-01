@@ -69,6 +69,15 @@
 - **Shows on:** invoice email (gift card + note), shipment email ("your gift for X shipped"), confirmation page, `/orders` list + `/orders/[orderId]` (gold GIFT box with the note — Todd prints/handwrites the card from this). Gifts page + /policies FAQ updated to point at the checkout option.
 - Not built: printable gift-card template; admin editing of the gift block (Edit customer doesn't touch it).
 
+## Packing slips (Dec 1 2026)
+- **Policy change (Todd, Dec 1 2026):** a packing slip now goes in every website-order box (replaces the Oct 18 "no packing slip" rule). Still **no prices anywhere on it** — the emailed invoice stays the receipt.
+- **Page:** `/orders/[orderId]/packing-slip` (client, admin-gated by `proxy.ts` like all `/orders/*`). Letter size, black on white for the laser printer; `@media print` hides site nav/footer/toolbar. `?print=1` auto-opens the print dialog.
+- **Regular order:** "Packing Slip", order `BTD-{8}` + date, Ship to (buyer), From (Pleeter LLC / 8 Nelke Ct / orders@), items.
+- **Gift order (`order.gift`):** "Gift Packing Slip", "Gift for" = recipient + ship-to address, "A gift from" = buyer name only (no email/phone/order no.), gift message box (fallback "Enjoy your Bronco Buck! — {buyer first}"). No prices, no totals.
+- **Items:** qty, product name, `getBuildSummary` rows + Nameplate (G7: V22→BUCK, V12→%uckThatDuck, V13→custom text), "Classic No. ____ of 100" to handwrite, packed checkbox; free rubber duck line (qty = total Bucks); "Also inside: COA + bumper sticker". Footer: thanks, orders@, buckthatduck.com, @buckthatduck, Ford disclaimer.
+- **Buttons:** "Print packing slip" / "🎁 Print gift packing slip" on `/orders/[orderId]` header; "Packing slip" next to View Order on `/orders`. Both open a new tab.
+- Etsy orders keep Etsy's own packing slip (Etsy strips prices on gift orders). `/gift-card` code purchases aren't orders — no slip; the printed gift note is still the mailing.
+
 ## Gift codes — "Gift a Buck" (Nov 23 2026)
 - **What:** `/gift-card` page. Buyer pays **$28** (`GIFT_CODE_PRICE`, `src/lib/gift-codes.ts`; Nov 24 2026, was $20.90) and gets a single-use **$28 fixed** code (`GIFT_CODE_VALUE`) with **`coversShipping: true`** — it pays for the Buck (~$21) **and** shipping (~$7). Anything above $28 (upgrades, full price after the sale) is paid by the recipient. Todd **mails a printed gift note** with the code to the recipient; the buyer gets the code by email too (backup + receipt).
 - **`coversShipping` discounts (Nov 24 2026):** optional flag on `Discount`. `computeDiscountAmount(discount, subtotal, shipping)` caps fixed codes at subtotal + shipping when set (merchandise first, then shipping — `splitDiscount`). Percent codes and codes without the flag are unchanged (never touch shipping). `validate-discount` and `calculate-tax` re-derive shipping from `itemCount`.

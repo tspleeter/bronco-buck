@@ -241,6 +241,11 @@ export default function OrdersPage() {
                           <ActionButton variant="primary">View Order</ActionButton>
                         </span>
                       </Link>
+                      <a href={`/orders/${order.orderId}/packing-slip?print=1`} target="_blank" rel="noopener">
+                        <span style={{ display: "inline-block" }}>
+                          <ActionButton variant="secondary">{order.gift ? "🎁 Gift packing slip" : "Packing slip"}</ActionButton>
+                        </span>
+                      </a>
                     </div>
                   </div>
                 </div>
