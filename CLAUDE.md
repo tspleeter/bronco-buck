@@ -201,6 +201,10 @@ Each tile shows a different mane so the grid reads as an assortment, not one rep
 
 ## Image Assets — `public/assets/`
 
+### Site icons (Dec 2 2026)
+- `public/favicon.ico` (16/32/48/64) + `public/apple-touch-icon.png` and `apple-touch-icon-precomposed.png` (180×180, opaque): gold `#CA8A04` "%" (Outfit 800, `scripts/hero/Outfit800.ttf`) on `#0C0A09`. Declared in root `layout.tsx` `metadata.icons`. Before this, every visit 404'd on them (157 hits in 20 h of Amplify access logs, Dec 1–2).
+- Amplify 4xx are mostly harmless: in that same window, ~1,400 of 1,778 404s were bot probes (`/wp-admin`, `/.env`, `/.git`, scam-app paths, 256 IPs), 183 were `facebookexternalhit` asking `/meta.json`, 27 hit the raw CloudFront host. Pull logs with Amplify `GenerateAccessLogs` (≤ ~20 h per call; the sandbox can't reach the S3 URL, so fetch it in Chrome from a tab on the bucket origin).
+
 ### WebP assets (Oct 8 2026 — site was slow loading images)
 - **Every image the site shows is WebP.** `getLayerAssetPath()` in `src/lib/assets.ts` and the gallery build `.webp` paths. All 264 PNGs under `public/assets/*/` went from 131 MB to 7.9 MB (a body render ~380 KB → ~29 KB). Opaque renders: lossy q85. Overlays with alpha (stand colors etc.): q90, `exact`, alpha_quality 100.
 - **The `.png` files stay as masters** (color sampling, alignment pipelines read them). Nothing on the site loads them.

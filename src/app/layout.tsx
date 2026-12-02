@@ -17,6 +17,10 @@ export const metadata: Metadata = {
     default: "Bronco Gift for Owners — Limited, Numbered Bronco Buck | BuckThatDuck",
     template: `%s | ${SITE_NAME}`,
   },
+  icons: {
+    icon: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
+  },
   description: "The gift for Bronco owners: a limited first run of 100 numbered Bronco Bucks, each with a certificate of authenticity. Customize every detail — body, mane, and plate. Made in the USA, free rubber duck, free shipping on 2+.",
   openGraph: {
     type: "website",
