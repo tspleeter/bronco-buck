@@ -9,6 +9,7 @@ export { INSTAGRAM_URL };
  * official embed.js — no API token needed.
  */
 export const INSTAGRAM_POSTS: string[] = [
+  "https://www.instagram.com/p/DgiL0xzzSDk/", // Cyber Orange Buck in the box (Dec 4 2026)
   "https://www.instagram.com/reel/Desl8P6TE9q/", // print timelapse
   "https://www.instagram.com/reel/DeiZMSDzuLQ/", // duck bite
 ];
