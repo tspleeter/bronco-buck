@@ -43,7 +43,12 @@ export function SaleBanner() {
         lineHeight: 1.4,
       }}
     >
-      {sale.name}: {sale.percent}% off every Buck through {sale.endsLabel}. Limited, numbered first 100.
+      <span className="sale-banner__long">
+        {sale.name}: {sale.percent}% off every Buck through {sale.endsLabel}. Limited, numbered first 100.
+      </span>
+      <span className="sale-banner__short">
+        {sale.percent}% off every Buck · ends {sale.endsLabel}
+      </span>
     </div>
   );
 }

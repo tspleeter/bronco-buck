@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ActionButton } from "@/components/ActionButton";
@@ -33,10 +34,50 @@ export default function HomePage() {
               overflow: hidden;
               min-height: 320px;
             }
+            .hero-mobile-only { display: none; }
             @media (max-width: 700px) {
               .hero-grid {
                 grid-template-columns: 1fr;
+                min-height: 0;
               }
+              /* Mobile-first hero (Dec 4 2026): 99% of ad visitors are on phones and
+                 94% left from the first screen, which had no product photo on it.
+                 Photo first, then price + one big button; extra copy hidden. */
+              .hero-image-wrap {
+                order: -1;
+                min-height: 0;
+                aspect-ratio: 10 / 9;
+              }
+              .hero-image-wrap img { object-fit: cover !important; object-position: center 55% !important; }
+              .hero-text {
+                padding: 18px 20px 24px !important;
+                gap: 14px !important;
+              }
+              .hero-desktop-only { display: none !important; }
+              .hero-mobile-only { display: block; }
+              .hero-title { font-size: clamp(1.7rem, 7.5vw, 2.2rem) !important; }
+              .hero-ctas { flex-direction: column; }
+              .hero-ctas a, .hero-ctas button { width: 100%; justify-content: center; }
+              .hero-gifts { align-self: stretch !important; justify-content: center; }
+            }
+            .sticky-build {
+              display: none;
+            }
+            @media (max-width: 700px) {
+              .sticky-build {
+                display: flex;
+                position: fixed;
+                left: 0; right: 0; bottom: 0;
+                z-index: 40;
+                padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+                background: rgba(12,10,9,0.94);
+                border-top: 1px solid rgba(202,138,4,0.45);
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+                transform: translateY(110%);
+                transition: transform 200ms ease;
+              }
+              .sticky-build.is-visible { transform: translateY(0); }
             }
           `}</style>
 
@@ -44,6 +85,7 @@ export default function HomePage() {
 
             {/* LEFT / TOP — text */}
             <div
+              className="hero-text"
               style={{
                 background: "linear-gradient(135deg, #1C1917 0%, #0C0A09 70%, #1A1510 100%)",
                 padding: "clamp(28px, 4vw, 52px)",
@@ -69,26 +111,27 @@ export default function HomePage() {
                 }}
               />
 
-              <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+              <div className="hero-desktop-only" style={{ display: "flex", alignItems: "center", gap: "12px" }}>
                 <div className="gold-line" />
                 <span className="label" style={{ color: "var(--color-gold)", letterSpacing: "0.14em" }}>
                   Bronco-Inspired Colors
                 </span>
               </div>
 
-              <h1 className="text-display" style={{ marginBottom: 0 }}>
+              <h1 className="text-display hero-title" style={{ marginBottom: 0 }}>
                 Build your{" "}
                 <span style={{ color: "var(--color-gold-light)" }}>Bronco Buck.</span>
               </h1>
 
               <p
-                className="text-subtitle"
+                className="text-subtitle hero-desktop-only"
                 style={{ color: "var(--color-gold-light)", marginBottom: 0 }}
               >
                 Broncos don&apos;t duck, they buck.
               </p>
 
               <p
+                className="hero-desktop-only"
                 style={{
                   fontSize: "clamp(1rem, 2vw, 1.2rem)",
                   color: "var(--color-text-muted)",
@@ -107,17 +150,19 @@ export default function HomePage() {
                   <SalePrice price={config.basePrice} prefix="From " />
                 </span>
                 <span style={{ fontSize: "0.9rem", color: "var(--color-text-muted)" }}>
-                  Free shipping on 2+ · free rubber duck with every order
+                  <span className="hero-desktop-only">Free shipping on 2+ · free rubber duck with every order</span>
+                  <span className="hero-mobile-only">Free duck · free shipping on 2+ · made in NJ</span>
                 </span>
               </p>
 
-              <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
+              <div className="hero-ctas" style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
                 <Link href="/build/bronco-buck-classic" id="hero-start-building">
                   <ActionButton variant="primary" size="lg">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <svg className="hero-desktop-only" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d="M12 5v14M5 12l7 7 7-7" />
                     </svg>
-                    Start Building
+                    <span className="hero-desktop-only">Start Building</span>
+                    <span className="hero-mobile-only">Build yours</span>
                   </ActionButton>
                 </Link>
                 <Link href="/gallery" id="hero-browse-gallery">
@@ -131,6 +176,7 @@ export default function HomePage() {
               <Link
                 href="/gifts-for-bronco-owners"
                 id="hero-gifts"
+                className="hero-gifts"
                 data-umami-event="gifts_click"
                 data-umami-event-location="home_hero"
                 style={{
@@ -231,8 +277,44 @@ export default function HomePage() {
         {/* Instagram posts (Oct 2026) — list lives in src/lib/instagram.ts */}
         <InstagramFeed />
 
+        <StickyBuildBar />
+
 
       </div>
     </main>
+  );
+}
+
+/* Phone-only sticky "Build yours" bar (Dec 4 2026). Shows whenever the hero's
+   Build button is off screen, so the one action is always a thumb away. */
+function StickyBuildBar() {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const target = document.getElementById("hero-start-building");
+    if (!target || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      // Show the bar unless most of the hero button is on screen.
+      ([entry]) => setVisible(entry.intersectionRatio < 0.6),
+      { threshold: [0, 0.6, 1] }
+    );
+    io.observe(target);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <div className={`sticky-build${visible ? " is-visible" : ""}`} aria-hidden={!visible}>
+      <Link
+        href="/build/bronco-buck-classic"
+        id="sticky-build-cta"
+        data-umami-event="sticky_build_click"
+        tabIndex={visible ? 0 : -1}
+        style={{ width: "100%" }}
+      >
+        <ActionButton variant="primary" size="lg" fullWidth>
+          Build yours · <SalePrice price={config.basePrice} prefix="from " />
+        </ActionButton>
+      </Link>
+    </div>
   );
 }

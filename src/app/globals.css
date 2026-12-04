@@ -702,3 +702,14 @@ h1, h2, h3, h4, h5, h6 {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Phones (Dec 4 2026): one-line sale banner and a slimmer nav so the hero photo,
+   price and Build button fit on the first screen (Build lives in the hero +
+   sticky bar; Gallery is linked from the hero). */
+.sale-banner__short { display: none; }
+@media (max-width: 560px) {
+  .sale-banner__long { display: none; }
+  .sale-banner__short { display: inline; }
+  .site-nav-links a[href="/build/bronco-buck-classic"],
+  .site-nav-links a[href="/gallery"] { display: none; }
+}
