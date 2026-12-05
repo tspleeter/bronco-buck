@@ -68,6 +68,7 @@
 - **Data:** `Order.gift?: { recipientFirstName, recipientLastName, message? }`. `customer` stays the BUYER (gets all emails); `customer.address*` is the ship-to. `shipToName(order)` = recipient on gift orders, else buyer — use it anywhere a name goes on the box/label. `POST /api/orders` runs `sanitizeGift()` (trims, caps, drops gift if a recipient name is missing).
 - **Shows on:** invoice email (gift card + note), shipment email ("your gift for X shipped"), confirmation page, `/orders` list + `/orders/[orderId]` (gold GIFT box with the note — Todd prints/handwrites the card from this). Gifts page + /policies FAQ updated to point at the checkout option.
 - Not built: printable gift-card template; admin editing of the gift block (Edit customer doesn't touch it).
+- **Admin layout (Dec 5 2026):** on gift orders, `/orders` list + detail label the top block **Buyer** (name/email/phone only) and show the ship-to address inside the gold GIFT box under the recipient's name, so the buyer's name never sits on top of the recipient's address.
 
 ## Packing slips (Dec 1 2026)
 - **Rule (Todd, Oct 18 2026, clarified Dec 1):** no *priced* invoice/receipt in the box ("we won't make a packaging invoice"). A price-free packing slip is fine and now goes in every website-order box; the emailed invoice stays the receipt.

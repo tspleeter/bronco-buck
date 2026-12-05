@@ -513,7 +513,7 @@ export default function OrderDetailPage() {
           >
             <div>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
-                <h2 style={{ margin: 0 }}>Customer</h2>
+                <h2 style={{ margin: 0 }}>{order.gift ? "Buyer" : "Customer"}</h2>
                 {!editingCustomer ? (
                   <span style={{ display: "inline-block" }} onClick={startCustomerEdit}>
                     <ActionButton variant="secondary">Edit customer</ActionButton>
@@ -569,16 +569,27 @@ export default function OrderDetailPage() {
                   <div>{order.customer.firstName} {order.customer.lastName}</div>
                   <div>{order.customer.email}</div>
                   {order.customer.phone ? <div>{order.customer.phone}</div> : null}
-                  <div>{order.customer.address1}</div>
-                  {order.customer.address2 ? <div>{order.customer.address2}</div> : null}
-                  <div>{order.customer.city}, {order.customer.state} {order.customer.zip}</div>
-                  {order.customer.country ? <div>{order.customer.country}</div> : null}
+                  {!order.gift ? (
+                    <>
+                      <div>{order.customer.address1}</div>
+                      {order.customer.address2 ? <div>{order.customer.address2}</div> : null}
+                      <div>{order.customer.city}, {order.customer.state} {order.customer.zip}</div>
+                      {order.customer.country ? <div>{order.customer.country}</div> : null}
+                    </>
+                  ) : null}
                 </div>
               )}
               {order.gift ? (
                 <div style={{ marginTop: 14, padding: "12px 14px", border: "1px solid var(--color-gold)", borderRadius: 10, display: "grid", gap: 6 }}>
-                  <div style={{ fontWeight: 800, color: "var(--color-gold)" }}>🎁 GIFT: ship to {order.gift.recipientFirstName} {order.gift.recipientLastName}</div>
-                  <div style={{ fontSize: 13, color: "var(--color-text-muted)" }}>No prices or receipt in the box. Buyer above gets the invoice by email.</div>
+                  <div style={{ fontWeight: 800, color: "var(--color-gold)" }}>🎁 GIFT: ship to</div>
+                  <div style={{ display: "grid", gap: 2, color: "var(--color-text)" }}>
+                    <div style={{ fontWeight: 700 }}>{order.gift.recipientFirstName} {order.gift.recipientLastName}</div>
+                    <div>{order.customer.address1}</div>
+                    {order.customer.address2 ? <div>{order.customer.address2}</div> : null}
+                    <div>{order.customer.city}, {order.customer.state} {order.customer.zip}</div>
+                    {order.customer.country ? <div>{order.customer.country}</div> : null}
+                  </div>
+                  <div style={{ fontSize: 13, color: "var(--color-text-muted)" }}>No prices or receipt in the box. Buyer above gets the invoice and tracking by email. Edit customer changes this ship-to address.</div>
                   {order.gift.message ? (
                     <div style={{ whiteSpace: "pre-line", fontStyle: "italic", color: "var(--color-text)", borderLeft: "3px solid var(--color-gold)", paddingLeft: 10 }}>{order.gift.message}</div>
                   ) : (
